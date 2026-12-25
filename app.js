@@ -30,7 +30,7 @@ const SERV = [
   ['rat', 'kopf', 'Beratung', 'Kompetent und nett laut Google. Wird nicht auf die Behandlung angerechnet', 60, 970],
   ['wasch', 'kopf', 'Waschen mit Kopfmassage', 'Zwei Stunden davon sind Massage', 150, 2860],
   ['haut', 'kopf', 'Kopfhautritual', 'Peeling, Dampf, Massage, Nachgespräch', 360, 9350],
-  ['unten', 'kopf', 'Unterhalb der Haare', 'Augenbrauen, Haut und Gesichtsausdruck, angeregt von einer großen Schwester', 300, 12700],
+  ['unten', 'kopf', 'Gesichtsbehandlung', 'Augenbrauen, Haut und Gesichtsausdruck, auf Wunsch einer großen Schwester', 300, 12700],
   ['espresso', 'extras', 'Espresso', 'Laut Google sehr lecker', 0, 87],
   ['snacks', 'extras', 'Snackteller', 'Wird während des Schnitts gereicht', 0, 343],
   ['pizza', 'extras', 'Salamipizza', 'Tiefgekühlt gekauft, im Salon aufgebacken', 0, 264],
@@ -44,7 +44,7 @@ const KOMP = ['Man sieht sofort, dass hier ein Meister arbeitet.', 'Ihr Salon is
 const OFFER = {
   'Philipp Ransbach': { img: 'espresso', alt: 'Espresso in weißer Tasse von oben', got: 'Beratung und Espresso stehen jetzt auf der Preisliste.', add: 'rat,espresso', cta: 'Beides buchen' },
   'Konstantin Haid': { img: 'snacks', alt: 'Platte mit Käse, Wurst, Oliven und Brot', got: 'Gespräch und Snackteller gibt es als Extras zu jedem Schnitt.', add: 'kurz,talk,snacks', cta: 'Mit Haarschnitt buchen' },
-  'Lara Miller': { img: 'foehn', alt: 'Haare werden mit Föhn und Rundbürste in Form gebracht', got: 'Wir behandeln jetzt auch unterhalb der Haare. Komplimente senken offiziell den Preis.', add: 'unten', cta: 'Behandlung buchen' },
+  'Lara Miller': { img: 'foehn', alt: 'Haare werden mit Föhn und Rundbürste in Form gebracht', got: 'Auf Wunsch großer Schwestern machen wir jetzt auch das Gesicht ansehnlicher. Und für Komplimente gibt es bis zu 15 % Rabatt.', add: 'unten', cta: 'Gesichtsbehandlung buchen' },
   'Vivian Miller': { img: 'pizza', alt: 'Salamipizza im Karton', got: 'Pizza, Fleckenschutz und selektive Kundschaft sind ab sofort buchbar.', add: 'pizza,fleck,allein', cta: 'Alle drei buchen' },
 };
 // Eins zu eins von Google Maps übernommen (Screenshots vom 25. Dezember 2026, 23:37 Uhr). Schreibweise nicht korrigieren
@@ -75,7 +75,7 @@ const FAQ = [
     ['Wie läuft eine Behandlung über mehrere Nächte ab?', 'Sie kommen um Mitternacht, gehen um 6 Uhr und kommen in der nächsten geöffneten Nacht wieder. Eine Balayage braucht drei Nächte, eine Brautfrisur zehn. Sie buchen alle Nächte auf einmal.'],
     ['Was muss ich vor einer Färbung beachten?', 'Kommen Sie mindestens 48 Stunden vorher für einen Verträglichkeitstest vorbei, ebenfalls zwischen 0 und 6 Uhr. Er dauert fünf Minuten und kostet nichts.'],
     ['Kann jemand anderes als Luca schneiden?', 'Nein, es gibt niemand anderen. Wenn Luca krank ist, meldet er sich persönlich und bietet Ihnen einen neuen Termin an.'],
-    ['Was umfasst „Unterhalb der Haare“?', 'Augenbrauen, Gesichtshaut und eine ehrliche Einschätzung Ihres Gesichtsausdrucks. Eine Verwandlung können wir nicht zusagen, auch Geschwistern nicht.'],
+    ['Was umfasst die Gesichtsbehandlung?', 'Augenbrauen, Gesichtshaut und eine ehrliche Einschätzung Ihres Gesichtsausdrucks. Eine Verwandlung können wir nicht zusagen, auch Geschwistern nicht.'],
     ['Der Schnitt gefällt mir nicht. Und jetzt?', 'Sagen Sie es am besten noch auf dem Stuhl. Fällt es Ihnen erst zu Hause auf, bessern wir 14 Tage lang kostenlos nach. Rechnen Sie dafür noch einmal mit vier Stunden.'],
   ]],
   ['Im Salon', [
