@@ -1,12 +1,13 @@
 {
 /* ---------- Daten: hier Preise, Texte und Zeiten ändern ---------- */
+// pics: je Gruppe zwei Fotos, die Behandlungen daraus zeigen (Datei in img/, Bildbeschreibung)
 const CATS = [
-  { id: 'schnitt', name: 'Schnitt', img: 'kurz', alt: 'Kurzes Haar wird mit der Schere geschnitten' },
-  { id: 'farbe', name: 'Farbe', img: 'balayage', alt: 'Langes Haar mit hellen Balayage-Strähnen von hinten' },
-  { id: 'styling', name: 'Styling und Hochstecken', img: 'hochsteck', alt: 'Hände stecken eine geflochtene Hochsteckfrisur fest' },
-  { id: 'bart', name: 'Bart', img: 'bart', alt: 'Bartkontur wird mit dem Rasiermesser gezogen' },
-  { id: 'kopf', name: 'Beratung, Kopf und Gesicht', img: 'waschen', alt: 'Haare werden am Waschbecken ausgespült' },
-  { id: 'extras', name: 'Extras' },
+  { id: 'schnitt', name: 'Schnitt', pics: [['kurz', 'Kurzhaarschnitt: Das Oberhaar wird mit der Schere gekürzt'], ['langhaar', 'Schnitt langes Haar: Eine Strähne wird mit dem Kamm hochgezogen und geschnitten']] },
+  { id: 'farbe', name: 'Farbe', pics: [['faerben', 'Blondierung mit Pinsel, Folien und Handschuhen von oben gesehen'], ['balayage', 'Fertige Balayage: langes Haar mit hellen Strähnen von hinten']] },
+  { id: 'styling', name: 'Styling und Hochstecken', pics: [['hochsteck', 'Hände stecken eine geflochtene Hochsteckfrisur fest'], ['foehn', 'Föhnfrisur: Haare werden mit Föhn und Rundbürste geformt']] },
+  { id: 'bart', name: 'Bart', pics: [['bartschere', 'Ein Vollbart wird mit der Schere in Form geschnitten'], ['rasierschaum', 'Nassrasur: Rasierschaum wird mit dem Pinsel am Hals aufgetragen']] },
+  { id: 'kopf', name: 'Beratung, Kopf und Gesicht', pics: [['waschen', 'Haare werden am Waschbecken ausgespült'], ['gesicht', 'Gesichtsbehandlung: Eine Maske wird mit dem Pinsel aufgetragen']] },
+  { id: 'extras', name: 'Extras', lead: 'Zu jeder Behandlung dazubuchbar, ohne Zeitaufschlag.', pics: [['snacks', 'Snackteller mit Käse, Wurst, Oliven und Brot'], ['pizza', 'Salamipizza im Karton']] },
 ];
 // id, Gruppe, Name, Beschreibung, Minuten, Preis in Euro
 const SERV = [
@@ -44,7 +45,7 @@ const KOMP = ['Man sieht sofort, dass hier ein Meister arbeitet.', 'Ihr Salon is
 const OFFER = {
   'Philipp Ransbach': { img: 'espresso', alt: 'Espresso in weißer Tasse von oben', got: 'Beratung und Espresso stehen jetzt auf der Preisliste.', add: 'rat,espresso', cta: 'Beides buchen' },
   'Konstantin Haid': { img: 'snacks', alt: 'Platte mit Käse, Wurst, Oliven und Brot', got: 'Gespräch und Snackteller gibt es als Extras zu jedem Schnitt.', add: 'kurz,talk,snacks', cta: 'Mit Haarschnitt buchen' },
-  'Lara Miller': { img: 'foehn', alt: 'Haare werden mit Föhn und Rundbürste in Form gebracht', got: 'Auf Wunsch großer Schwestern machen wir jetzt auch das Gesicht ansehnlicher. Und für Komplimente gibt es bis zu 15 % Rabatt.', add: 'unten', cta: 'Gesichtsbehandlung buchen' },
+  'Lara Miller': { img: 'brauen', alt: 'Gesichtsbehandlung: Zwei Hände arbeiten an den Augenbrauen einer liegenden Frau', got: 'Auf Wunsch großer Schwestern machen wir jetzt auch das Gesicht ansehnlicher. Und für Komplimente gibt es bis zu 15 % Rabatt.', add: 'unten', cta: 'Gesichtsbehandlung buchen' },
   'Vivian Miller': { img: 'pizza', alt: 'Salamipizza im Karton', got: 'Pizza, Fleckenschutz und selektive Kundschaft sind ab sofort buchbar.', add: 'pizza,fleck,allein', cta: 'Alle drei buchen' },
 };
 // Eins zu eins von Google Maps übernommen (Screenshots vom 25. Dezember 2026, 23:37 Uhr). Schreibweise nicht korrigieren
@@ -454,7 +455,7 @@ $('#wid').addEventListener('click', e => {
 
 /* ---------- Startseite ---------- */
 $('#chips').innerHTML = CATS.map(c => `<a href="#p-${c.id}">${c.name}</a>`).join('');
-$('#list').innerHTML = CATS.map(c => `<section class="cat" id="p-${c.id}">${c.img ? `<img src="img/${c.img}.webp" loading="lazy" width="1300" height="867" alt="${c.alt}">` : '<div><h3>Extras</h3><p class="lead">Zu jeder Behandlung dazubuchbar, ohne Zeitaufschlag.</p></div>'}<div>${c.img ? `<h3>${c.name}</h3>` : ''}<ul>${SERV.filter(s => s.cat === c.id).map(s => `<li><div><b>${s.name}</b><span>${s.desc}</span>${s.min ? `<span class="zeit">Dauer: ${dur(s.min)}</span>` : ''}</div><div class="sum">${eur(s.eur)}</div><button class="add" type="button" data-serv="${s.id}" aria-label="${s.name} buchen">Buchen</button></li>`).join('')}</ul></div></section>`).join('');
+$('#list').innerHTML = CATS.map(c => `<section class="cat" id="p-${c.id}"><div class="pics${SERV.filter(s => s.cat === c.id).length < 4 ? ' neben' : ''}">${c.pics.map(([f, alt]) => `<img src="img/${f}.webp" loading="lazy" width="1100" height="733" alt="${alt}">`).join('')}</div><div><h3>${c.name}</h3>${c.lead ? `<p class="lead">${c.lead}</p>` : ''}<ul>${SERV.filter(s => s.cat === c.id).map(s => `<li><div><b>${s.name}</b><span>${s.desc}</span>${s.min ? `<span class="zeit">Dauer: ${dur(s.min)}</span>` : ''}</div><div class="sum">${eur(s.eur)}</div><button class="add" type="button" data-serv="${s.id}" aria-label="${s.name} buchen">Buchen</button></li>`).join('')}</ul></div></section>`).join('');
 const stars = n => `<span class="stars" style="--n:${n}" role="img" aria-label="${n} von 5 Sternen"></span>`;
 const reviews = () => {
   $('#gNote').textContent = G.schnitt.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
