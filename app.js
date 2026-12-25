@@ -42,17 +42,17 @@ const ONE_CUT = ['kurz', 'mittel', 'lang', 'kind']; // davon nur eins pro Termin
 const KOMP = ['Man sieht sofort, dass hier ein Meister arbeitet.', 'Ihr Salon ist makellos gepflegt.', 'Allein für den Espresso hat sich die Anfahrt gelohnt.', 'So ruhige Hände hat sonst nur ein Uhrmacher.', 'Mein Bruder kam von Ihnen unfassbar zufrieden nach Hause.'];
 // Was aus einer Rezension im Angebot geworden ist, zugeordnet über den Namen
 const OFFER = {
-  'Philipp R.': { img: 'espresso', alt: 'Espresso in weißer Tasse von oben', got: 'Beratung und Espresso stehen jetzt auf der Preisliste.', add: 'rat,espresso', cta: 'Beides buchen' },
-  'Konstantin H.': { img: 'snacks', alt: 'Platte mit Käse, Wurst, Oliven und Brot', got: 'Gespräch und Snackteller gibt es als Extras zu jedem Schnitt.', add: 'kurz,talk,snacks', cta: 'Mit Haarschnitt buchen' },
-  'Lara M.': { img: 'foehn', alt: 'Haare werden mit Föhn und Rundbürste in Form gebracht', got: 'Wir behandeln jetzt auch unterhalb der Haare. Komplimente senken offiziell den Preis.', add: 'unten', cta: 'Behandlung buchen' },
-  'Vivian M.': { img: 'pizza', alt: 'Salamipizza im Karton', got: 'Pizza, Fleckenschutz und selektive Kundschaft sind ab sofort buchbar.', add: 'pizza,fleck,allein', cta: 'Alle drei buchen' },
+  'Philipp Ransbach': { img: 'espresso', alt: 'Espresso in weißer Tasse von oben', got: 'Beratung und Espresso stehen jetzt auf der Preisliste.', add: 'rat,espresso', cta: 'Beides buchen' },
+  'Konstantin Haid': { img: 'snacks', alt: 'Platte mit Käse, Wurst, Oliven und Brot', got: 'Gespräch und Snackteller gibt es als Extras zu jedem Schnitt.', add: 'kurz,talk,snacks', cta: 'Mit Haarschnitt buchen' },
+  'Lara Miller': { img: 'foehn', alt: 'Haare werden mit Föhn und Rundbürste in Form gebracht', got: 'Wir behandeln jetzt auch unterhalb der Haare. Komplimente senken offiziell den Preis.', add: 'unten', cta: 'Behandlung buchen' },
+  'Vivian Miller': { img: 'pizza', alt: 'Salamipizza im Karton', got: 'Pizza, Fleckenschutz und selektive Kundschaft sind ab sofort buchbar.', add: 'pizza,fleck,allein', cta: 'Alle drei buchen' },
 };
-// Letzter bekannter Stand. Frischere Daten kommen aus der Datenbank der Seite (google/stand)
-let G = { stand: '2026-12-25T23:56:00+01:00', schnitt: 5, anzahl: 4, liste: [
-  { who: 'Konstantin H.', n: '1 Rezension', sterne: 5, wann: 'November 2026', text: 'Gute Gespräche und super Snacks beim Haarschnitt\nSowas hab ich noch nie erlebt einfach wow\nFrisur sieht jetzt auch mega aus' },
-  { who: 'Philipp R.', n: '2 Rezensionen', sterne: 5, wann: 'November 2026', text: 'Sehr kompetente und nette Beratung. Der Espresso war sehr lecker und der Haarschnitt war sehr fesch' },
-  { who: 'Vivian M.', n: '2 Rezensionen', sterne: 5, wann: '25. Dezember 2026', text: 'Der Friseursalon Besuch meines Bruders verlief für ihn größtenteils unproblematisch. Die Kundschaft sollte jedoch selektiver ausgewählt werden, da auf dem Stuhl einige Fettflecken der Salami TK Pizza meines Bruders vorzufinden waren' },
-  { who: 'Lara M.', n: '1 Rezension', sterne: 5, wann: '25. Dezember 2026', text: 'Super Frisur, vielen lieben Dank an den Meister Luca Löschmann!!! Ich als große Schwester würde das unterhalb der Haare noch etwas ansehnlicher machen. Ansonsten kam mein Bruder äußerst glücklich und unfassbar zufrieden wieder nach Hause!\nTipp an alle: Preis senkt sich durch ein paar nette Komplimente!' },
+// Eins zu eins von Google Maps übernommen (Screenshots vom 25. Dezember 2026, 23:37 Uhr). Schreibweise nicht korrigieren
+let G = { stand: '2026-12-25T23:37:00+01:00', schnitt: 5, anzahl: 4, liste: [
+  { who: 'Philipp Ransbach', col: '#7e57c2', n: '2 Rezensionen', sterne: 5, wann: 'vor einem Monat', text: 'Sehr kompetente und nette Beratung. Der Espresso war sehr lecker und der Haarschnitt war sehr fesch', react: ['❤️', 2, 'Herz'] },
+  { who: 'Konstantin Haid', col: '#00579c', n: '1 Rezension', sterne: 5, wann: 'vor einem Monat', text: 'Gute Gespräche und super Snacks beim Haarschnitt\nSowas hab ich noch nie erlebt einfach wow\nFrisur sieht jetzt auch mega aus', react: ['🙏', 2, 'Gefaltete Hände'] },
+  { who: 'Lara Miller', col: '#004c3f', n: '1 Rezension', sterne: 5, wann: 'vor 8 Stunden', text: 'Super Frisur, vielen lieben Dank an den Meister Luca Löschmann!!! Ich als große Schwester würde das unterhalb der Haare noch etwas ansehnlicher machen. Ansonsten kam mein Bruder äußerst glücklich und unfassbar zufrieden wieder nach Hause!\nTipp an alle: Preis senkt sich durch ein paar nette Komplimente!', extra: [['Besucherzahl', 'Mäßig besucht'], ['Arbeitszeit', 'Mindestens 4 h'], ['Ambiente', 'Entspannungsfördernd, Energiegeladen, Modern und Gemütlich'], ['Wartung/Pflege', 'Makellos gepflegt']], react: ['🤯', 1, 'Explodierender Kopf'] },
+  { who: 'Vivian Miller', col: '#bf1204', n: '2 Rezensionen', sterne: 5, wann: 'vor 7 Stunden', text: 'Der Friseursalon Besuch meines Bruders verlief für ihn größtenteils unproblematisch. Die Kundschaft sollte jedoch selektiver ausgewählt werden, da auf dem Stuhl einige Fettflecken der Salami TK Pizza meines Bruders vorzufinden waren' },
 ] };
 const FAQ = [
   ['Termin und Öffnungszeiten', [
@@ -81,7 +81,7 @@ const FAQ = [
   ['Im Salon', [
     ['Darf ich im Salon essen?', 'Ja. Salamipizza und Snackteller bekommen Sie bei uns. Wer Pizza bestellt, sollte den Fleckenschutz dazunehmen. Warum, steht in den Google-Rezensionen.'],
     ['Muss ich mich unterhalten?', 'Nein. Ein gutes Gespräch ist ein Extra für 478 €. Ohne Buchung sprechen wir nur über Ihre Haare.'],
-    ['Wie voll ist es bei Ihnen?', 'Mäßig besucht, schreibt Lara M. auf Google. Luca behandelt immer nur eine Person. Wer auch keine Zuschauer möchte, bucht „Selektive Kundschaft“ dazu.'],
+    ['Wie voll ist es bei Ihnen?', 'Mäßig besucht, schreibt Lara Miller auf Google. Luca behandelt immer nur eine Person. Wer auch keine Zuschauer möchte, bucht „Selektive Kundschaft“ dazu.'],
     ['Darf meine Schwester mitkommen?', 'Ja. Rezensionen bitte erst schreiben, wenn der Schnitt fertig ist.'],
     ['Darf ich meinen Hund mitbringen?', 'Ja, wenn er sechs Stunden neben dem Stuhl liegen bleibt. Wasser gibt es kostenlos, Pizza nicht.'],
   ]],
@@ -231,7 +231,7 @@ ${CATS.filter(c => c.id !== 'extras').map(c => `<fieldset><legend>${c.name}</leg
 const step2 = () => `<h2 tabindex="-1">Darf es etwas dazu sein?</h2><p class="lead">Alles hier ist freiwillig. Komplimente und Vorlesen senken den Preis.</p><p class="msg" id="e1" role="alert"></p>
 <fieldset><legend>Extras</legend>${SERV.filter(s => s.cat === 'extras').map(opt).join('')}</fieldset><p class="hint" id="fettHint" ${S.items.includes('pizza') && !S.items.includes('fleck') ? '' : 'hidden'}>Sie haben Pizza ohne Fleckenschutz gewählt. Der Stuhl hat das schon einmal erlebt.</p>
 <fieldset><legend>Komplimente an den Meister</legend><p class="small" id="kHint">Jedes senkt den Preis um 5 %. Drei zählen.</p>${KOMP.map((k, i) => `<label class="opt"><input type="checkbox" id="k-${i}" value="${i}" ${S.komp.includes(i) ? 'checked' : ''} ${S.komp.length > 2 && !S.komp.includes(i) ? 'disabled' : ''}><span><b>„${k}“</b></span><span class="sum">−5 %</span></label>`).join('')}</fieldset>
-<fieldset><legend>Google-Rezension vorlesen</legend><p class="small">Lesen Sie Luca im Salon eine Rezension laut vor, und der Preis sinkt um weitere 10 %. Wie viele Sterne sie hat, ist egal.</p><label class="opt"><input type="radio" name="lies" id="l-no" value="" ${S.lies ? '' : 'checked'}><span><b>Ich lese nichts vor</b></span><span class="sum">0 %</span></label>${G.liste.filter(x => x.text).map((x, i) => `<label class="opt"><input type="radio" name="lies" id="l-${i}" value="${esc(x.who)}" ${S.lies === x.who ? 'checked' : ''}><span><b>${esc(x.who)}, ${x.sterne} ${x.sterne === 1 ? 'Stern' : 'Sterne'}</b><span>„${esc(x.text.length > 90 ? x.text.slice(0, 88).replace(/\s+\S*$/, '') + ' …' : x.text)}“</span></span><span class="sum">−10 %</span></label>`).join('')}</fieldset>`;
+<fieldset><legend>Google-Rezension vorlesen</legend><p class="small">Lesen Sie Luca im Salon eine Rezension laut vor, und der Preis sinkt um weitere 10 %. Wie viele Sterne sie hat, ist egal.</p><label class="opt"><input type="radio" name="lies" id="l-no" value="" ${S.lies ? '' : 'checked'}><span><b>Ich lese nichts vor</b></span><span class="sum">0 %</span></label>${G.liste.filter(x => x.text).map((x, i) => `<label class="opt"><input type="radio" name="lies" id="l-${i}" value="${esc(x.who)}" ${S.lies === x.who ? 'checked' : ''}><span><b>${esc(x.who)}, ${x.sterne} ${x.sterne === 1 ? 'Stern' : 'Sterne'}</b><span>„${esc(x.text)}“</span></span><span class="sum">−10 %</span></label>`).join('')}</fieldset>`;
 
 const why = (k, sl) => {
   const d = day(k), h = holiday(d), b = blocked(k, skipRef());
@@ -462,17 +462,10 @@ const reviews = () => {
   $('#gZahl').textContent = G.anzahl + (G.anzahl === 1 ? ' Rezension' : ' Rezensionen');
   $('#gStand').textContent = 'Stand: ' + new Date(G.stand).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'long', timeStyle: 'short' }) + ' Uhr';
   $('#reviews').innerHTML = G.liste.map(x => {
-    const o = OFFER[x.who], hue = [...x.who].reduce((a, c) => a + c.charCodeAt(0), 0) * 47 % 360;
-    return `<article><div class="who"><i style="background:hsl(${hue} 55% 32%)" aria-hidden="true">${esc(x.who[0])}</i><div><b>${esc(x.who)}</b><small>${esc([x.n, x.wann].filter(Boolean).join(', '))}</small></div></div><p class="say">${stars(x.sterne)}<span class="txt">${esc(x.text) || 'Ohne Text bewertet.'}</span></p><button class="link mehr" type="button" aria-expanded="false" aria-label="Rezension von ${esc(x.who)} ganz lesen" hidden>Ganz lesen</button>${o ? `<div class="got"><img src="img/${o.img}.webp" loading="lazy" width="900" height="600" alt="${o.alt}"><div><p>${o.got}</p><button class="link" type="button" data-serv="${o.add}">${o.cta}</button></div></div>` : '<div class="got leer"><div><p style="margin-bottom:8px">Noch nicht im Angebot umgesetzt. Luca denkt darüber nach.</p></div></div>'}</article>`;
+    const o = OFFER[x.who];
+    return `<article><div class="who"><i style="background:${esc(x.col || '#70344a')}" aria-hidden="true">${esc(x.who[0])}</i><div><b>${esc(x.who)}</b><small>${esc(x.n)}</small></div></div><div class="say"><p class="wann">${stars(x.sterne)}<small>${esc(x.wann)}</small></p><p class="txt">${esc(x.text) || 'Ohne Text bewertet.'}</p>${x.extra ? `<ul class="extra">${x.extra.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul>` : ''}${x.react ? `<p class="react"><span role="img" aria-label="Reaktion: ${esc(x.react[2])}">${esc(x.react[0])}</span> ${esc(x.react[1])}</p>` : ''}</div>${o ? `<div class="got"><img src="img/${o.img}.webp" loading="lazy" width="900" height="600" alt="${o.alt}"><div><p>${o.got}</p><button class="link" type="button" data-serv="${o.add}">${o.cta}</button></div></div>` : '<div class="got leer"><div><p style="margin-bottom:8px">Noch nicht im Angebot umgesetzt. Luca denkt darüber nach.</p></div></div>'}</article>`;
   }).join('');
-  clip();
 };
-const clip = () => $$('#reviews article:not(.offen)').forEach(a => { const t = a.querySelector('.txt'); a.querySelector('.mehr').hidden = t.scrollHeight <= t.clientHeight + 2; });
-$('#reviews').addEventListener('click', e => {
-  const b = e.target.closest('.mehr'); if (!b) return;
-  const on = b.closest('article').classList.toggle('offen');
-  b.setAttribute('aria-expanded', on); b.textContent = on ? 'Weniger' : 'Ganz lesen';
-});
 const google = d => { // Daten aus der Datenbank prüfen, bevor sie auf die Seite kommen
   if (!d || !Array.isArray(d.liste) || !(d.schnitt >= 1 && d.schnitt <= 5) || isNaN(new Date(d.stand))) return;
   const str = (v, n) => typeof v === 'string' ? v.trim().slice(0, n) : '';
@@ -491,8 +484,7 @@ $('#faq details').open = true;
   $('#rPrev').addEventListener('click', () => step(-1)); $('#rNext').addEventListener('click', () => step(1));
   box.addEventListener('keydown', e => { if (e.target === box && /Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } });
   box.addEventListener('scroll', ends, { passive: true });
-  const ro = new ResizeObserver(() => { ends(); clip(); }); ro.observe(box);
-  document.fonts?.ready.then(clip);
+  const ro = new ResizeObserver(() => { ends(); }); ro.observe(box);
 }
 const nextSlots = () => {
   const out = [];

@@ -329,3 +329,15 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;margin:0;accent-co
 .count b{font-size:1.1rem}
 .count .dot{width:10px;height:10px;border-radius:50%;background:#ff8467}
 .count.auf .dot{background:#6fd08c}
+
+/* Rezensionen in voller Länge */
+.gtop .txt{display:block;overflow:visible;margin:0;white-space:pre-line}
+.gtop .wann{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.gtop .wann .stars{margin:0;flex:none}
+.gtop .wann small{color:var(--mute);font-size:.875rem}
+.gtop .extra{list-style:none;margin:12px 0 0;padding:10px 14px;background:var(--rose);border-radius:4px;font-size:.875rem}
+.gtop .extra li{padding:4px 0}
+.gtop .react{margin:12px 0 0;font-weight:600}
+.gtop .react span{font-size:1.25rem;vertical-align:-2px;margin-right:4px}
+.gtop .reviews{align-items:flex-start}
+.gtop article>.got{margin-top:14px}
