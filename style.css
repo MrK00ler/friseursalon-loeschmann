@@ -358,4 +358,4 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;margin:0;accent-co
 .gbox .stars{margin-right:4px}
 .gbox .facts{margin-bottom:4px}
 .gbox a{display:inline-block;padding:10px 0}
-@media (max-width:560px){.gbox{padding:18px 16px 10px}.gbox .facts div{grid-template-columns:108px minmax(0,1fr);gap:12px}}
+@media (max-width:560px){.gbox{padding:18px 16px 10px}.gbox .facts div{grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:.875rem}}
